@@ -1,22 +1,30 @@
 ---
 name: computer-use
-description: Use Codex Computer Use through Pi tools to inspect and operate local macOS apps by reading app state, screenshots, and accessibility trees, then clicking, typing, scrolling, pressing keys, or setting values. Use only when direct file, shell, or API tools are insufficient.
+description: Use Pi-native computer_use_* tools to inspect and operate local macOS apps by reading app state, screenshots, and accessibility trees, then clicking, typing, scrolling, pressing keys, or setting values. Do not attempt Computer Use MCP discovery or claim Computer Use is unavailable when these tools are present. Use only when direct file, shell, or API tools are insufficient.
 ---
 
 # Computer Use
 
 Use Computer Use when the task requires interacting with a local macOS app UI and there is no more direct tool/API path.
 
+## Agent-facing interface
+
+Computer Use is exposed to agents as native `computer_use_*` Pi tools. When these tools are present:
+
+- Use them directly; do not search for, configure, or call a Computer Use MCP server.
+- Treat MCP as an internal backend implementation detail, not an agent-facing interface.
+- Call `computer_use_list_apps` as the required availability probe before claiming Computer Use is unavailable.
+
 Prefer direct tools first:
 
 - Use file tools for files.
 - Use shell tools for commands.
-- Use app-specific APIs or MCPs when available.
+- Use app-specific APIs when available.
 - Use Computer Use only for live UI tasks that require seeing or operating apps.
 
 ## Standard loop
 
-1. If you do not know the target app name, call `computer_use_list_apps`.
+1. Call `computer_use_list_apps` to verify availability and identify the exact app name or bundle identifier.
 2. Call `computer_use_get_app_state` for the target app before interacting with it.
 3. Prefer element indexes from the accessibility tree over pixel coordinates.
 4. Take one or a small number of actions:

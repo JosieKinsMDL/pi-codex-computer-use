@@ -29,6 +29,7 @@ export function registerComputerUseTools(pi: ExtensionAPI, runtime: ComputerUseR
 			promptSnippet: "List local Mac apps available for desktop Computer Use automation",
 			promptGuidelines: [
 				"Use computer_use_list_apps when you need to identify the exact app name or bundle identifier before desktop automation.",
+				"Computer Use is exposed to agents as native computer_use_* Pi tools. When these tools are present, use them directly; do not search for, configure, or call a Computer Use MCP server, and do not claim Computer Use is unavailable without first calling computer_use_list_apps.",
 			],
 			parameters: Type.Object({}),
 			async execute(_id, _params, _signal, _onUpdate, ctx) {
